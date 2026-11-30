@@ -1,10 +1,11 @@
 // 離線快取：改版時把版本號 +1，舊快取會自動清掉
 // 與其他 PWA 共用網域，只能清理 gen3dex- 開頭的快取
-const CACHE = 'gen3dex-v1';
-const IMG_CACHE = 'gen3dex-img'; // 寶可夢圖片，不隨版本清除
+const CACHE = 'gen3dex-v2';
+const IMG_CACHE = 'gen3dex-img2'; // 寶可夢圖片，不隨版本清除（img2：改為同網域圖片）
 const ASSETS = [
   './',
   'index.html',
+  // 圖片不在這裡預先快取，瀏覽時才逐張存入 IMG_CACHE
   'style.css',
   'app.js',
   'data.js',
@@ -34,11 +35,13 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
 
-  // 寶可夢圖片：快取優先（看過一次之後離線也能顯示）
-  if (url.hostname === 'raw.githubusercontent.com' && url.pathname.includes('/PokeAPI/sprites/')) {
+  if (url.origin !== self.location.origin) return;
+
+  // 寶可夢圖片（同網域 img/）：快取優先，看過一次之後離線也能顯示
+  if (url.pathname.includes('/img/')) {
     e.respondWith(
       caches.open(IMG_CACHE).then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
-        if (res.ok || res.type === 'opaque') c.put(e.request, res.clone());
+        if (res.ok) c.put(e.request, res.clone());
         return res;
       })))
     );
@@ -46,7 +49,6 @@ self.addEventListener('fetch', (e) => {
   }
 
   // 自己的檔案：網路優先，失敗時用快取
-  if (url.origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' })
       .then((res) => {

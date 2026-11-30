@@ -1,5 +1,5 @@
 const KEY = 'gen3dex-checked';
-const IMG = (n) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${n}.png`;
+const IMG = (n) => `img/${n}.webp`;
 
 const grid = document.getElementById('grid');
 const countEl = document.getElementById('count');
