@@ -6,6 +6,7 @@ const countEl = document.getElementById('count');
 const barFill = document.getElementById('bar-fill');
 const searchEl = document.getElementById('search');
 const emptyEl = document.getElementById('empty');
+const statusEl = document.getElementById('status');
 let filter = 'all';
 
 function load() {
@@ -57,6 +58,10 @@ function update() {
     if (show) shown++;
   }
   emptyEl.hidden = shown > 0;
+  emptyEl.textContent = filter === 'done' && !n ? '還沒有勾選任何寶可夢'
+    : filter === 'todo' && n === total ? '全部都勾完了！' : '沒有符合的寶可夢';
+  const label = { all: '全部', todo: '未勾', done: '已勾' }[filter];
+  statusEl.innerHTML = `${label}${q ? `・搜尋「${q.replace(/[<>&"]/g, '')}」` : ''}：顯示 <b>${shown}</b> 隻`;
 }
 
 searchEl.addEventListener('input', update);
@@ -64,6 +69,7 @@ document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('clic
   document.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b));
   filter = b.dataset.filter;
   update();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }));
 document.getElementById('reset').addEventListener('click', () => {
   if (!checked.size || !confirm('確定要清除全部勾選嗎？')) return;

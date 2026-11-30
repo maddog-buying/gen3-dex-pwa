@@ -115,4 +115,7 @@ button { font: inherit; cursor: pointer; }
   transform: translateY(-1px) rotate(45deg);
 }
 
+.status { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.status b { color: var(--text); }
+
 .empty { text-align: center; color: var(--muted); padding: 40px 16px; }

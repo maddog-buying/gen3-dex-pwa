@@ -1,6 +1,6 @@
 // 離線快取：改版時把版本號 +1，舊快取會自動清掉
 // 與其他 PWA 共用網域，只能清理 gen3dex- 開頭的快取
-const CACHE = 'gen3dex-v2';
+const CACHE = 'gen3dex-v3';
 const IMG_CACHE = 'gen3dex-img2'; // 寶可夢圖片，不隨版本清除（img2：改為同網域圖片）
 const ASSETS = [
   './',
